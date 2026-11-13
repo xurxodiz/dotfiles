@@ -62,4 +62,24 @@ set incsearch   " show incremental search results as you type
 set number      " display line number
 set backspace=indent,eol,start
 
+" to edit like iTerm2's Natural Text Editing setting
+set backspace=indent,eol,start   " backspace deletes anything
+set mouse=a                      " click to move, wheel to scroll
+set ttimeout ttimeoutlen=50      " esc doesn't lag
+
+" iTerm2 sends alt shortcuts as esc, have vim see them as alt
+execute "set <M-b>=\eb"
+execute "set <M-f>=\ef"
+execute "set <M-d>=\ed"
+execute "set <F13>=\e\x7f"
+
+inoremap <M-b> <S-Left>          " alt+left, word back
+inoremap <M-f> <S-Right>         " alt+right, word forward
+inoremap <M-d> <C-o>dw           " alt+del, delete next word
+inoremap <F13> <C-w>             " alt+backspace, delete previous word
+inoremap <C-a> <Home>            " cmd+left, start of line
+inoremap <C-e> <End>             " cmd+right, end of line
+inoremap <C-d> <Del>             " del, delete next char
+" cmd+backspace sends ^U, but vim already interprets 'delete back until start of line'
+
 autocmd BufNewFile,BufRead *.zsh setlocal filetype=zsh

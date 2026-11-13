@@ -130,37 +130,40 @@
   "Use Italic Font" : true,
   "Unlimited Scrollback" : true,
   "Keyboard Map" : {
-    "f702-0x300000" : {
-      "Action" : 11,
-      "Text" : "0x1"
+    "0x7f-0x80000" : {
+      "Text" : "0x1b 0x7f",
+      "Action" : 11
     },
     "f702-0x280000" : {
-      "Action" : 10,
-      "Text" : "b"
+      "Text" : "b",
+      "Action" : 10
     },
     "f703-0x280000" : {
-      "Action" : 10,
-      "Text" : "f"
+      "Text" : "f",
+      "Action" : 10
     },
     "f728-0x80000" : {
-      "Action" : 10,
-      "Text" : "d"
+      "Text" : "d",
+      "Action" : 10
     },
     "0x7f-0x100000" : {
-      "Action" : 11,
-      "Text" : "0x15"
-    },
-    "f728-0x0" : {
-      "Action" : 11,
-      "Text" : "0x4"
+      "Text" : "0x15",
+      "Action" : 11
     },
     "f703-0x300000" : {
-      "Action" : 11,
-      "Text" : "0x5"
+      "Text" : "0x5",
+      "Action" : 11
     },
-    "0x7f-0x80000" : {
-      "Action" : 11,
-      "Text" : "0x1b 0x7f"
+    "0xf728-0x0" : {
+      "Version" : 2,
+      "Apply Mode" : 1,
+      "Action" : 10,
+      "Text" : "[3~",
+      "Escaping" : 1
+    },
+    "f702-0x300000" : {
+      "Text" : "0x1",
+      "Action" : 11
     }
   },
   "Window Type" : 0,
@@ -187,18 +190,18 @@
     "Green Component" : 0.63137254901960782
   },
   "Name" : "Starfox",
-  "Cursor Text Color" : {
-    "Red Component" : 0.027450980392156862,
-    "Color Space" : "sRGB",
-    "Blue Component" : 0.25882352941176473,
-    "Green Component" : 0.21176470588235294
-  },
   "Match Background Color" : {
     "Red Component" : 0.99697154760360718,
     "Color Space" : "P3",
     "Blue Component" : 0.32116127014160156,
     "Alpha Component" : 1,
     "Green Component" : 0.98600882291793823
+  },
+  "Cursor Text Color" : {
+    "Red Component" : 0.027450980392156862,
+    "Color Space" : "sRGB",
+    "Blue Component" : 0.25882352941176473,
+    "Green Component" : 0.21176470588235294
   },
   "Shortcut" : "",
   "Cursor Color" : {
