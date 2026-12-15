@@ -2,53 +2,37 @@
 # - 'pygmalion' oh-my-zsh theme
 # - https://stackoverflow.com/questions/16147173/command-prompt-directory-styling
 # - get_unpushed_commits from egarcia (adapted)
+# - other tidbits here and there
+
+# read by oh-my-zsh's git_prompt_info
+ZSH_THEME_GIT_PROMPT_PREFIX=""
+ZSH_THEME_GIT_PROMPT_SUFFIX=""
+ZSH_THEME_GIT_PROMPT_DIRTY="%F{yellow}⚡%f"
+ZSH_THEME_GIT_PROMPT_CLEAN=""
 
 _directory_name() {
+    local realpwd=${PWD:A} git_root base="" mid="" current=""
 
-    local BASE_PROMPT=""
-    local PATH_PROMPT=""
-    local CURRENT_PROMPT=""
-
-    local REALPWD=$(realpath $PWD)
-
-    if [[ $REALPWD = / ]]; then
-        BASE_PROMPT="🌲"
-        PATH_PROMPT=""
-        CURRENT_PROMPT=""
-
-    elif [[ $REALPWD = $HOME ]]; then
-        BASE_PROMPT="🏠"
-        PATH_PROMPT=""
-        CURRENT_PROMPT=""
-
-    else
-        if [[ -d $(git rev-parse --show-toplevel 2>/dev/null) ]]; then
-            # We're in a git repo.
-            local GIT_ROOT=$(git rev-parse --show-toplevel)
-            BASE_PROMPT=$(basename ${GIT_ROOT})
-            if [[ $REALPWD -ef $GIT_ROOT ]]; then
-                # We're in the root: display only this folder
-                PATH_PROMPT=""
-                CURRENT_PROMPT=""
-            else
-                # We're not in the root: display root and also path from it
-                local PATH_TO_CURRENT="${REALPWD#$GIT_ROOT}"
-
-                PATH_PROMPT="${PATH_TO_CURRENT%/*}/"
-                CURRENT_PROMPT="%1~"
-            fi
-        else
-            # We're not in a git repo: display full path
-            local PATH_TO_CURRENT="$(print -P %~)"
-            local CURRENT="$(print -P %1~)"
-
-            BASE_PROMPT=""
-            PATH_PROMPT="${PATH_TO_CURRENT%/*}/"
-            CURRENT_PROMPT="${CURRENT#/}"
+    if [[ $realpwd == / ]]; then
+        base="🌲"
+    elif [[ $realpwd == ${HOME:A} ]]; then
+        base="🏠"
+    elif git_root=$(git rev-parse --show-toplevel 2>/dev/null); then
+        # in a git repo: its name, then the path inside it
+        base=${git_root:t}
+        if [[ ! $realpwd -ef $git_root ]]; then
+            local rel=${realpwd#$git_root}
+            mid="${rel%/*}/"
+            current="%1~"
         fi
+    else
+        # elsewhere: the full path, with ~ for home
+        local full=${(%):-%~}
+        mid="${full%/*}/"
+        current=${${(%):-%1~}#/}
     fi
     # base folder in magenta, intermediate path in cyan, current folder in yellow
-    echo "%{$fg[magenta]%}${BASE_PROMPT}%{$reset_color%}%{$fg[cyan]%}${PATH_PROMPT}%{$reset_color%}%{$fg[yellow]%}${CURRENT_PROMPT}%{$reset_color%}"
+    echo "%F{magenta}$base%F{cyan}$mid%F{yellow}$current%f"
 }
 
 _get_unpushed_commits () {
@@ -75,7 +59,7 @@ _get_unpushed_commits () {
 
 # template for active env
 _vsn_segment() {
-    _starfox_langs+=" (%{$fg[blue]%}$1 ${2//\%/%%}%{$reset_color%})"
+    echo " (%F{blue}$1 ${2//\%/%%}%f)"
 }
 
 # does the directory contain such files?
@@ -119,47 +103,19 @@ _vsn_python() {
     [[ -n $version ]] && _vsn_segment py $version
 }
 
-_exit_color() {
-    local LAST_EXIT_CODE=$?
-    if [[ $LAST_EXIT_CODE -ne 0 ]]; then
-        color="red"
-    else
-        color="cyan"
-    fi;
-    echo $color
-}
-
-_error_code() {
-  echo "%(?..(%?%) )"
-}
-
 prompt_starfox() {
-    ZSH_THEME_GIT_PROMPT_PREFIX=""
-    ZSH_THEME_GIT_PROMPT_SUFFIX=""
-    ZSH_THEME_GIT_PROMPT_DIRTY="%{$fg[yellow]%}⚡%{$reset_color%}"
-    ZSH_THEME_GIT_PROMPT_CLEAN=""
-    MY_GIT_PREFIX=" %{$reset_color%}(%{$fg[green]%}"
-    MY_GIT_SUFIX="%{$reset_color%})"
-
-    local base_prompt="[$(_directory_name)]"
+    local time="[%F{yellow}%D{%H:%M:%S}%f] "
+    local dir="[$(_directory_name)]"
     local langs="$(_vsn_python)$(_vsn_elixir)$(_vsn_erlang)"
 
-    # git_prompt_info provided by zsh
-    gitpromptinfo=$(git_prompt_info)
-    if [ -n "$gitpromptinfo" ]; then
-        local gitinfo="$MY_GIT_PREFIX$gitpromptinfo$(_get_unpushed_commits)$MY_GIT_SUFIX"
-    else
-        local gitinfo=""
-    fi;
+    # git branch (green), dirty marker and unpushed arrows, in brackets
+    local gitinfo=$(git_prompt_info)
+    [[ -n $gitinfo ]] && gitinfo=" (%F{green}$gitinfo$(_get_unpushed_commits)%f)"
 
-    local post_prompt='%{$fg[$(exit_color)]%}$(error_code)❯%{$reset_color%} '
-
-    local time="[%{$fg[yellow]%}$(date +%H:%M:%S)%{$reset_color%}] "
     local nl=$'\n%{\r%}'
+    local post_prompt='%(?.%F{cyan}.%F{red}(%?%) )❯%f '
 
-    PROMPT="$time$base_prompt$langs$gitinfo$nl$post_prompt"
+    PROMPT="$time$dir$langs$gitinfo$nl$post_prompt"
 }
 
 precmd_functions+=(prompt_starfox)
-
-
