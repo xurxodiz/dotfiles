@@ -23,10 +23,10 @@ export SHELL_SESSION_FILE=$SHELL_SESSION_DIR/$TERM_SESSION_ID
 for brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
   if [[ -x $brew ]]; then
     eval "$($brew shellenv)"
+    break
   fi
 done
-
-eval "$(~/.local/bin/mise activate zsh --shims)"
+unset brew
 
 # mise shims either from Homebrew (already on PATH here) or ~/.local/bin (mise.run)
 mise_bin=${commands[mise]:-$HOME/.local/bin/mise}
