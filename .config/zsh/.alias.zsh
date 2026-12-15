@@ -1,5 +1,5 @@
 # manage dotfiles
-alias dotgit='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
+alias dotgit="git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME"
 
 alias more='less'
 
