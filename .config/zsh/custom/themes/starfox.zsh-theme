@@ -1,14 +1,7 @@
 # Based upon:
 # - 'pygmalion' oh-my-zsh theme
 # - https://stackoverflow.com/questions/16147173/command-prompt-directory-styling
-# - get_unpushed_commits from egarcia (adapted)
 # - other tidbits here and there
-
-# read by oh-my-zsh's git_prompt_info
-ZSH_THEME_GIT_PROMPT_PREFIX=""
-ZSH_THEME_GIT_PROMPT_SUFFIX=""
-ZSH_THEME_GIT_PROMPT_DIRTY="%F{yellow}⚡%f"
-ZSH_THEME_GIT_PROMPT_CLEAN=""
 
 _directory_name() {
     local realpwd=${PWD:A} git_root base="" mid="" current=""
@@ -35,26 +28,37 @@ _directory_name() {
     echo "%F{magenta}$base%F{cyan}$mid%F{yellow}$current%f"
 }
 
-_get_unpushed_commits () {
-    no_remote_branch="no-remote-branch"
+# one call to get all git info needed!
+# will show git branch (green), dirty marker and unpushed arrows, in brackets
+_git_info() {
+    local st line oid="" branch="" ahead="" dirty=""
+    st=$(git --no-optional-locks status --porcelain=v2 --branch 2>/dev/null) || return
 
-    is_git_repo=$(git rev-parse --is-inside-work-tree 2> /dev/null || echo false)
-    unpushed_commits="git cherry -vv 2> /dev/null"
-    if "$is_git_repo"; then
-        output_unpushed=`eval $unpushed_commits || echo $no_remote_branch`
-        if [ "$output_unpushed" = "$no_remote_branch" ]; then
-            output="🔼";
-        else
-            quantity=`eval $unpushed_commits | wc -l | tr -d '[:space:]'`
-            case $quantity in
-                "0")  output="";;
-                *)    output="⬆️ ";;
-            esac
-        fi;
+    for line in ${(f)st}; do
+        case $line in
+            ('# branch.oid '*)  oid=${line#\# branch.oid } ;;
+            ('# branch.head '*) branch=${line#\# branch.head } ;;
+            ('# branch.ab '*)   ahead=${${line#\# branch.ab +}%% *} ;;
+            ('#'*)              ;;
+            (*)                 dirty=1 ;;  # changed, staged, untracked or conflicted file
+        esac
+    done
+
+    local info push=""
+    if [[ $branch == '(detached)' ]]; then
+        info=${oid[1,7]}
     else
-        output=""
-    fi;
-    echo $output
+        info=${branch//\%/%%}
+        # no branch.ab line: no upstream, or the upstream is gone
+        if [[ -z $ahead ]]; then
+            push="🔼"
+        elif (( ahead > 0 )); then
+            push="⬆️ "
+        fi
+    fi
+    [[ -n $dirty ]] && info+="%F{yellow}⚡"
+
+    echo " (%F{green}$info%f$push)"
 }
 
 # template for active env
@@ -107,10 +111,7 @@ prompt_starfox() {
     local time="[%F{yellow}%D{%H:%M:%S}%f] "
     local dir="[$(_directory_name)]"
     local langs="$(_vsn_python)$(_vsn_elixir)$(_vsn_erlang)"
-
-    # git branch (green), dirty marker and unpushed arrows, in brackets
-    local gitinfo=$(git_prompt_info)
-    [[ -n $gitinfo ]] && gitinfo=" (%F{green}$gitinfo$(_get_unpushed_commits)%f)"
+    local gitinfo=$(_git_info)
 
     local nl=$'\n%{\r%}'
     local post_prompt='%(?.%F{cyan}.%F{red}(%?%) )❯%f '
