@@ -39,14 +39,14 @@ _directory_name() {
 # one call to get all git info needed!
 # will show git branch (green), dirty marker and unpushed arrows, in brackets
 _git_info() {
-    local st line oid="" branch="" ahead="" dirty=""
+    local st line oid="" branch="" ahead="" behind=""dirty=""
     st=$(git --no-optional-locks status --porcelain=v2 --branch 2>/dev/null) || return
 
     for line in ${(f)st}; do
         case $line in
             ('# branch.oid '*)  oid=${line#\# branch.oid } ;;
             ('# branch.head '*) branch=${line#\# branch.head } ;;
-            ('# branch.ab '*)   ahead=${${line#\# branch.ab +}%% *} ;;
+            ('# branch.ab '*)   ahead=${${line#\# branch.ab +}%% *}; behind=${line##*-} ;;
             ('#'*)              ;;
             (*)                 dirty=1 ;;  # changed, staged, untracked or conflicted file
         esac
@@ -60,8 +60,9 @@ _git_info() {
         # no branch.ab line: no upstream, or the upstream is gone
         if [[ -z $ahead ]]; then
             push="🔼"
-        elif (( ahead > 0 )); then
-            push="⬆️ "
+        else
+            (( ahead > 0 )) && push+="⬆️ "
+            (( behind > 0 )) && push+="⬇️ "
         fi
     fi
     [[ -n $dirty ]] && info+="%F{yellow}⚡"
@@ -127,7 +128,7 @@ precmd_functions+=(_prompt_starfox)
 
 # time, directory, lang versions, git branch info
 PROMPT='[%F{yellow}%D{%H:%M:%S}%f] [${_starfox_dir}]${_starfox_langs}${_starfox_git}'
-# newline, if applicable
+# newline
 PROMPT+=$'\n%{\r%}'
-# error code for previous command, if any
+# error code for previous command, if any, and chevron
 PROMPT+='%(?.%F{cyan}.%F{red}(%?%) )❯%f '
