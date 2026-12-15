@@ -1,6 +1,3 @@
-# fzf
-source <(fzf --zsh)
-
 # useful regex mass renaming
 autoload -U zmv
 
@@ -43,14 +40,6 @@ foreground-vi() {
 zle -N foreground-vi
 bindkey '^Z' foreground-vi
 
-# fix moving by words with alt
-# (unneeded as long as iTerm2 has Natural Text Editing)
-# bindkey "\e\e[D" backward-word
-# bindkey "\e\e[C" forward-word
-# bindkey "^[^?"" backward-kill-word
-
-# fzf-tab, usual configuration
-enable-fzf-tab
 # disable sort when completing `git checkout`
 zstyle ':completion:*:git-checkout:*' sort false
 # set descriptions format to enable group support
@@ -62,18 +51,11 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls -1 --color=always $realpath'
 # switch group using `,` and `.`
 zstyle ':fzf-tab:*' switch-group ',' '.'
 
-# open command in editor with ctrl+x
-autoload -U edit-command-line
-zle -N edit-command-line
-bindkey "^X" edit-command-line
+
+autoload -Uz bashcompinit && bashcompinit
 
 # xan
 function __xan {
     xan compgen "$1" "$2" "$3"
 }
 complete -F __xan -o default xan
-autoload -Uz bashcompinit && bashcompinit
-
-# asdf
-fpath=($ASDF_DATA_DIR/completions $fpath)
-autoload -Uz _asdf && compdef _asdf asdf
