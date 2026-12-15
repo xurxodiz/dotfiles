@@ -1,9 +1,9 @@
-# have brew install supersede defaults (e.g. bash)
-export PATH="/opt/homebrew/bin:/usr/local/sbin:/usr/local/bin:$PATH"
+# ensure uniqueness (no duplicates)
+typeset -U path PATH
 
 # some utility scripts are useful to have in ~/bin
 # some scripts (stack) install things in ~/.local/bin
-export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
+path=($HOME/bin $HOME/.local/bin $path)
 
 # -R makes it support ANSI colors
 # -F makes it exit automatically if one screen only
@@ -86,7 +86,7 @@ export ASDF_DATA_DIR=$XDG_DATA_HOME/asdf
 export ASDF_PYTHON_DEFAULT_PACKAGES_FILE=${XDG_CONFIG_HOME}/pip/default-python-packages
 export ASDF_NPM_DEFAULT_PACKAGES_FILE=${XDG_CONFIG_HOME}/npm/default-npm-packages
 export ASDF_GEM_DEFAULT_PACKAGES_FILE=${XDG_CONFIG_HOME}/gem/default-gems
-export PATH="${ASDF_DATA_DIR}/shims:$PATH"
+path=($XDG_DATA_HOME/npm/bin $path)
 
 # force wget to use XDG
 mkdir -p $XDG_DATA_HOME/wget

@@ -10,7 +10,6 @@ export XDG_CONFIG_HOME
 export XDG_CACHE_HOME=~/.cache
 export XDG_DATA_HOME=~/.local/share
 export XDG_STATE_HOME=~/.local/state
-export XDG_RUNTIME_DIR=/run/user/$UID
 export EDITOR=vim
 export VISUAL=vim
 
@@ -19,3 +18,10 @@ export VISUAL=vim
 # We could put them in .zshenv, but that file is best kept as small as possible.
 export SHELL_SESSION_DIR=$XDG_STATE_HOME/zsh/sessions
 export SHELL_SESSION_FILE=$SHELL_SESSION_DIR/$TERM_SESSION_ID
+
+# Add homebrew to PATH for both Silicon and Intel chips
+for brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  if [[ -x $brew ]]; then
+    eval "$($brew shellenv)"
+  fi
+done
