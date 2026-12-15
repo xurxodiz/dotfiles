@@ -27,7 +27,6 @@ if ! zgenom saved; then
   zgenom ohmyzsh
 
   # oh-my-zsh plugins
-  zgenom ohmyzsh plugins/asdf
   zgenom ohmyzsh plugins/colored-man-pages
   zgenom ohmyzsh plugins/direnv
   zgenom ohmyzsh plugins/docker
@@ -35,9 +34,9 @@ if ! zgenom saved; then
   zgenom ohmyzsh plugins/fzf
   zgenom ohmyzsh plugins/git
   zgenom ohmyzsh plugins/gitfast
+  zgenom ohmyzsh plugins/mise
   zgenom ohmyzsh plugins/pip
   zgenom ohmyzsh plugins/python
-  zgenom ohmyzsh plugins/virtualenv
   zgenom ohmyzsh plugins/z
 
   # third-party plugins
@@ -49,8 +48,17 @@ if ! zgenom saved; then
   # syntax highlight must be last
   zgenom load zsh-users/zsh-syntax-highlighting
 
-  # lazy… it's actually recommended to do it here, if you believe me!
-  (( $+commands[nvim] )) && nvim --headless "+Lazy! sync" +qa &>/dev/null &!
+  # other weekly updates
+  {
+    # depends on where mise comes from
+    if [[ -n $HOMEBREW_PREFIX && ${commands[mise]:A} == $HOMEBREW_PREFIX/* ]]; then
+      brew upgrade --quiet mise
+    else
+      mise self-update -y
+    fi
+    mise upgrade
+    nvim --headless "+Lazy! sync" "+MasonToolsUpdateSync" +qa
+  } &>/dev/null &!
 
   zgenom save
 fi

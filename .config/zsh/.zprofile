@@ -25,3 +25,10 @@ for brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
     eval "$($brew shellenv)"
   fi
 done
+
+eval "$(~/.local/bin/mise activate zsh --shims)"
+
+# mise shims either from Homebrew (already on PATH here) or ~/.local/bin (mise.run)
+mise_bin=${commands[mise]:-$HOME/.local/bin/mise}
+[[ -x $mise_bin ]] && eval "$($mise_bin activate zsh --shims)"
+unset mise_bin

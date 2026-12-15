@@ -1,28 +1,64 @@
 #!/bin/sh
+set -eu
 
-DOTFILES=.dotfiles
-DOTGIT="git --git-dir=$HOME/$DOTFILES/ --work-tree=$HOME"
+DOTFILES="$HOME/.dotfiles"
+BACKUP="$HOME/.dotfiles-backup"
 
-echo "Cloning bare dotfiles repo..."
-git clone --bare https://github.com/xurxodiz/dotfiles.git $HOME/$DOTFILES
-alias dotgit="$DOTGIT"
-dotgit config --local status.showUntrackedFiles no
+dotgit() { git --git-dir="$DOTFILES" --work-tree="$HOME" "$@"; }
 
-echo "Attempting to bring files..."
-dotgit checkout
-if [ $? = 0 ]; then
-    echo "Checked out dotfiles.";
-else
-    echo "Current home is not empty, clashes found"
-    echo "Backing up pre-existing dot files..."
-    mkdir -p $DOTFILES-backup
-    dotgit checkout 2>&1 | egrep "^\t" | awk {'print $1'} | xargs -I{} mv {} $DOTFILES-backup/ 
-    echo "Done."
-    echo "Attempting to bring files again..."
-    dotgit checkout
-    echo "Checked out dotfiles."
+echo "Installing Homebrew packages..."
+brew_bin=""
+for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [ -x "$b" ]; then
+        brew_bin=$b
+        break
+    fi
+done
+if [ -z "$brew_bin" ]; then
+    echo "Homebrew not found. Install it from https://brew.sh, then run this again." >&2
+    exit 1
 fi
 
-echo "Installing zgenom (plus oh-my-zsh and plugins)..."
+# add brew and mise (if exists) into PATH
+eval "$("$brew_bin" shellenv)"
+PATH="$HOME/.local/bin:$PATH"   # where mise's own installer puts mise
+
+# better make sure
+cd "$HOME"
+
+echo "Cloning bare dotfiles repo..."
+git clone --bare https://github.com/xurxodiz/dotfiles.git $DOTFILES
+dotgit config --local status.showUntrackedFiles no
+echo "Cloned."
+
+echo "Checking out dotfiles..."
+if ! dotgit checkout 2>/dev/null; then
+    echo "Clashing files. Backing up to $BACKUP..."
+    dotgit checkout 2>&1 | awk '/^\t/ { sub(/^\t/, ""); print }' | while IFS= read -r f; do
+        mkdir -p "$BACKUP/$(dirname "$f")"
+        mv "$f" "$BACKUP/$f"
+    done
+    echo "Attempting to check out again..."
+    dotgit checkout
+    echo "Checked out."
+fi
+
+echo "Installing Homebrew packages..."
+brew bundle install --file "$HOME/.config/brew/Brewfile"
+echo "Installed."
+
+# install mise if brew didn't already (depends on architecture)
+if ! command -v mise >/dev/null 2>&1 && [ ! -x "$HOME/.local/bin/mise" ]; then
+    echo "Installing mise..."
+    curl -fsSL https://mise.run | sh
+    echo "Mise installed."
+fi
+
+echo "Installing tools..."
+"$(command -v mise || echo "$HOME/.local/bin/mise")" install
+echo "Mise tools installed."
+
+
+echo "Installing zgenom (plus oh-my-zsh and plugins) in the background..."
 zsh -il -c exit
-echo "Zgenom, OMZ and plugins installed."
+echo "Triggered. It will continue in the background. Give it a minute."

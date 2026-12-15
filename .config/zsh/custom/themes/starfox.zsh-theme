@@ -3,7 +3,7 @@
 # - https://stackoverflow.com/questions/16147173/command-prompt-directory-styling
 # - get_unpushed_commits from egarcia (adapted)
 
-directory_name() {
+_directory_name() {
 
     local BASE_PROMPT=""
     local PATH_PROMPT=""
@@ -51,7 +51,7 @@ directory_name() {
     echo "%{$fg[magenta]%}${BASE_PROMPT}%{$reset_color%}%{$fg[cyan]%}${PATH_PROMPT}%{$reset_color%}%{$fg[yellow]%}${CURRENT_PROMPT}%{$reset_color%}"
 }
 
-get_unpushed_commits () {
+_get_unpushed_commits () {
     no_remote_branch="no-remote-branch"
 
     is_git_repo=$(git rev-parse --is-inside-work-tree 2> /dev/null || echo false)
@@ -73,7 +73,53 @@ get_unpushed_commits () {
     echo $output
 }
 
-exit_color() {
+# template for active env
+_vsn_segment() {
+    _starfox_langs+=" (%{$fg[blue]%}$1 ${2//\%/%%}%{$reset_color%})"
+}
+
+# does the directory contain such files?
+_is_in_project() {
+    local dir=$PWD f
+    while true; do
+        for f in "$@"; do
+            [[ -e $dir/$f ]] && return 0
+        done
+        [[ $dir == / ]] && return 1
+        dir=${dir:h}
+    done
+}
+
+# is tool X in mise PATH?
+_mise_version() {
+    local bin=${path[(r)*/mise/installs/$1/*]}
+    [[ -n $bin ]] && echo ${${bin#*/installs/$1/}%%/*}
+}
+
+_vsn_elixir() {
+    _is_in_project mix.exs || return
+    local version=$(_mise_version elixir)
+    # strip otp version, eg: 1.20.4-otp-29 -> 1.20.4
+    [[ -n $version ]] && _vsn_segment ex ${version%-otp-*}
+}
+
+_vsn_erlang() {
+    _is_in_project mix.exs rebar.config || return
+    local version=$(_mise_version erlang)
+    [[ -n $version ]] && _vsn_segment erl $version
+}
+
+_vsn_python() {
+    (( $+commands[uv] )) || return
+    [[ -n $VIRTUAL_ENV ]] \
+        || _is_in_project pyproject.toml setup.py requirements.txt uv.lock .python-version \
+        || return
+    # uv looks at, in order: active venv, the project's .venv, or its pinned version
+    local version=$(uv python find --show-version 2>/dev/null)
+    [[ -n $version ]] && _vsn_segment py $version
+}
+
+_exit_color() {
     local LAST_EXIT_CODE=$?
     if [[ $LAST_EXIT_CODE -ne 0 ]]; then
         color="red"
@@ -83,18 +129,7 @@ exit_color() {
     echo $color
 }
 
-kerl_prompt() {
-    local pmpt=`(command -v kerl && kerl prompt) || echo ""`
-
-    if [ -n "$pmpt" ]; then
-        local pmpt_clean=`echo $pmpt | tr -d ' ()'`
-        echo " (%{$fg[blue]%}$pmpt_clean%{$reset_color%})"
-    else
-        echo ""
-    fi;
-}
-
-error_code() {
+_error_code() {
   echo "%(?..(%?%) )"
 }
 
@@ -106,19 +141,13 @@ prompt_starfox() {
     MY_GIT_PREFIX=" %{$reset_color%}(%{$fg[green]%}"
     MY_GIT_SUFIX="%{$reset_color%})"
 
-    ZSH_THEME_VIRTUALENV_PREFIX=" (%{$fg[blue]%}"
-    ZSH_THEME_VIRTUALENV_SUFFIX="%{$reset_color%})"
-
-    local virtualenv=$(virtualenv_prompt_info) # provided by plugin
-
-    local kerlprompt=$(kerl_prompt) # kerl only works with PS1
-
-    local base_prompt="[$(directory_name)]" # see function above
+    local base_prompt="[$(_directory_name)]"
+    local langs="$(_vsn_python)$(_vsn_elixir)$(_vsn_erlang)"
 
     # git_prompt_info provided by zsh
     gitpromptinfo=$(git_prompt_info)
     if [ -n "$gitpromptinfo" ]; then
-        local gitinfo="$MY_GIT_PREFIX$gitpromptinfo$(get_unpushed_commits)$MY_GIT_SUFIX"
+        local gitinfo="$MY_GIT_PREFIX$gitpromptinfo$(_get_unpushed_commits)$MY_GIT_SUFIX"
     else
         local gitinfo=""
     fi;
@@ -128,7 +157,7 @@ prompt_starfox() {
     local time="[%{$fg[yellow]%}$(date +%H:%M:%S)%{$reset_color%}] "
     local nl=$'\n%{\r%}'
 
-    PROMPT="$time$base_prompt$virtualenv$kerlprompt$gitinfo$nl$post_prompt"
+    PROMPT="$time$base_prompt$langs$gitinfo$nl$post_prompt"
 }
 
 precmd_functions+=(prompt_starfox)
