@@ -3,6 +3,14 @@
 # - https://stackoverflow.com/questions/16147173/command-prompt-directory-styling
 # - other tidbits here and there
 
+# PROMPT reads the _starfox_* variables each time it is drawn
+setopt prompt_subst
+
+# escape % so prompt expansion shows it literally
+_esc() {
+    echo ${1//\%/%%}
+}
+
 _directory_name() {
     local realpwd=${PWD:A} git_root base="" mid="" current=""
 
@@ -12,17 +20,17 @@ _directory_name() {
         base="🏠"
     elif git_root=$(git rev-parse --show-toplevel 2>/dev/null); then
         # in a git repo: its name, then the path inside it
-        base=${git_root:t}
+        base=$(_esc ${git_root:t})
         if [[ ! $realpwd -ef $git_root ]]; then
             local rel=${realpwd#$git_root}
-            mid="${rel%/*}/"
+            mid="$(_esc ${rel%/*})/"
             current="%1~"
         fi
     else
         # elsewhere: the full path, with ~ for home
         local full=${(%):-%~}
-        mid="${full%/*}/"
-        current=${${(%):-%1~}#/}
+        mid="$(_esc ${full%/*})/"
+        current=$(_esc ${${(%):-%1~}#/})
     fi
     # base folder in magenta, intermediate path in cyan, current folder in yellow
     echo "%F{magenta}$base%F{cyan}$mid%F{yellow}$current%f"
@@ -48,7 +56,7 @@ _git_info() {
     if [[ $branch == '(detached)' ]]; then
         info=${oid[1,7]}
     else
-        info=${branch//\%/%%}
+        info=$(_esc $branch)
         # no branch.ab line: no upstream, or the upstream is gone
         if [[ -z $ahead ]]; then
             push="🔼"
@@ -63,7 +71,7 @@ _git_info() {
 
 # template for active env
 _vsn_segment() {
-    echo " (%F{blue}$1 ${2//\%/%%}%f)"
+    echo " (%F{blue}$1 $(_esc $2)%f)"
 }
 
 # does the directory contain such files?
@@ -107,16 +115,19 @@ _vsn_python() {
     [[ -n $version ]] && _vsn_segment py $version
 }
 
-prompt_starfox() {
-    local time="[%F{yellow}%D{%H:%M:%S}%f] "
-    local dir="[$(_directory_name)]"
-    local langs="$(_vsn_python)$(_vsn_elixir)$(_vsn_erlang)"
-    local gitinfo=$(_git_info)
-
-    local nl=$'\n%{\r%}'
-    local post_prompt='%(?.%F{cyan}.%F{red}(%?%) )❯%f '
-
-    PROMPT="$time$dir$langs$gitinfo$nl$post_prompt"
+_prompt_starfox() {
+    _starfox_dir=$(_directory_name)
+    _starfox_langs="$(_vsn_python)$(_vsn_elixir)$(_vsn_erlang)"
+    _starfox_git=$(_git_info)
 }
+precmd_functions+=(_prompt_starfox)
 
-precmd_functions+=(prompt_starfox)
+# single quotes: the variables are read when the prompt is drawn,
+# and their contents are never run as code
+
+# time, directory, lang versions, git branch info
+PROMPT='[%F{yellow}%D{%H:%M:%S}%f] [${_starfox_dir}]${_starfox_langs}${_starfox_git}'
+# newline, if applicable
+PROMPT+=$'\n%{\r%}'
+# error code for previous command, if any
+PROMPT+='%(?.%F{cyan}.%F{red}(%?%) )❯%f '
