@@ -24,6 +24,9 @@ else
 fi
 
 echo "Updating submodules..."
-dotgit submodule init
-dotgit submodule update
+dotgit submodule update --init --recursive
 echo "Submodules updated."
+
+echo "Installing zgenom (plus oh-my-zsh and plugins)..."
+zsh -il -c exit
+echo "Zgenom, OMZ and plugins installed."

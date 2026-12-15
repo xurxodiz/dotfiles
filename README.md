@@ -5,7 +5,7 @@ These are my dotfiles.
 
 ## How to get them into a new system
 
-1. Copy `.local/bin/dotgit-replicate` somewhere locally and run it. It will set up the repo and submodules. You can delete it afterwards.
+1. Copy `.local/bin/dotgit-replicate` somewhere locally and run it. It will set up the repo and vim submodules, and install zgenom with oh-my-zsh and plugins. You can delete it afterwards.
 
 2. Install [Homebrew](brew.sh)
     1. Run `brew bundle install --file .config/brew/Brewfile` in your home.

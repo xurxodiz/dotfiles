@@ -1,0 +1,53 @@
+# oh-my-zsh / zsh plugins managed by zgenom
+
+export ZSH_CUSTOM=$ZDOTDIR/custom
+export ZSH_CACHE_DIR=$XDG_CACHE_HOME/zsh
+export ZSH_COMPDUMP=$ZSH_CACHE_DIR/.zcompdump-${(%):-%m}-$ZSH_VERSION
+
+# permission conflict with homebrew, disable check
+export ZSH_DISABLE_COMPFIX=true
+# omz already runs it
+ZGEN_AUTOLOAD_COMPINIT=0
+# rebuild init.zsh when this file changes
+ZGEN_RESET_ON_CHANGE=($ZDOTDIR/.plugins.zsh)
+
+ZSH_THEME=starfox
+
+# Install zgenom on first run
+zgenom_dir=${XDG_DATA_HOME:-$HOME/.local/share}/zgenom
+[[ -d $zgenom_dir ]] || git clone --quiet https://github.com/jandamm/zgenom.git $zgenom_dir
+source $zgenom_dir/zgenom.zsh
+unset zgenom_dir
+
+# update everything every 7 days (default)
+zgenom autoupdate
+
+if ! zgenom saved; then
+  # oh-my-zsh base
+  zgenom ohmyzsh
+
+  # oh-my-zsh plugins
+  zgenom ohmyzsh plugins/asdf
+  zgenom ohmyzsh plugins/colored-man-pages
+  zgenom ohmyzsh plugins/direnv
+  zgenom ohmyzsh plugins/docker
+  zgenom ohmyzsh plugins/docker-compose
+  zgenom ohmyzsh plugins/fzf
+  zgenom ohmyzsh plugins/git
+  zgenom ohmyzsh plugins/gitfast
+  zgenom ohmyzsh plugins/pip
+  zgenom ohmyzsh plugins/python
+  zgenom ohmyzsh plugins/virtualenv
+  zgenom ohmyzsh plugins/z
+
+  # third-party plugins
+
+  zgenom load --completion zsh-users/zsh-completions src
+  # fzf before the others below
+  zgenom load Aloxaf/fzf-tab
+  zgenom load zsh-users/zsh-autosuggestions
+  # syntax highlight must be last
+  zgenom load zsh-users/zsh-syntax-highlighting
+
+  zgenom save
+fi

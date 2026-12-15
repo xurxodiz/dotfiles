@@ -2,7 +2,7 @@
 source $XDG_CONFIG_HOME/zsh/.exports.zsh
 
 # now load OMZ specific config
-source $XDG_CONFIG_HOME/omz/.zshrc
+source $XDG_CONFIG_HOME/zsh/.plugins.zsh
 
 # rest of values
 source $XDG_CONFIG_HOME/zsh/.main.zshrc
