@@ -9,13 +9,8 @@ path=($HOME/bin $HOME/.local/bin $path)
 # -F makes it exit automatically if one screen only
 export PAGER='less -RF'
 
-# virtualenvwrapper config
-export WORKON_HOME=$XDG_DATA_HOME/virtualenvs
-export VIRTUALENVWRAPPER_PYTHON=`which python3`
-source /usr/local/bin/virtualenvwrapper.sh &>/dev/null || source /opt/homebrew/bin/virtualenvwrapper.sh &>/dev/null || echo "!! Can't find virtualenvwrapper.sh"
-
-# show virtualenv in prompt
-export VIRTUAL_ENV_DISABLE_PROMPT=
+# theme works in its own way
+export VIRTUAL_ENV_DISABLE_PROMPT=1
 
 # for ls to display colors
 unset LSCOLORS
@@ -29,14 +24,6 @@ if hash rg 2>/dev/null; then
     export FZF_DEFAULT_COMMAND='rg --hidden --follow -uuu --files --no-messages'
 fi
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-
-# mcfly
-export MCFLY_FUZZY=true
-
-# only effective if NVM exists
-export NVM_DIR="$XDG_CONFIG_HOME/nvm"
-[ -s "/usr/local/opt/nvm/nvm.sh" ] && . "/usr/local/opt/nvm/nvm.sh"  # This loads nvm
-[ -s "/usr/local/opt/nvm/etc/bash_completion.d/nvm" ] && . "/usr/local/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
 export HISTSIZE=10000
 export SAVEHIST=10000
