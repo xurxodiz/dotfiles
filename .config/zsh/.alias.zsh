@@ -48,3 +48,6 @@ z() {
 }
 
 alias ll="ls -lisah"
+
+# get on with the times
+alias vim=nvim vi=nvim

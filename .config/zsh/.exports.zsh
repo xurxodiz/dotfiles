@@ -49,9 +49,6 @@ mkdir -p `dirname $HISTFILE`
 # Allow you to review before history expansion is executed (eg sudo !!)
 setopt HIST_VERIFY
 
-# For moving .vim into .config/vim
-export VIMINIT="source $XDG_CONFIG_HOME/vim/vimrc"
-
 # jumping around with z
 export _Z_DATA="$XDG_STATE_HOME/.z"
 

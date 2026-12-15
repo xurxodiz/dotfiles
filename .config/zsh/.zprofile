@@ -10,8 +10,8 @@ export XDG_CONFIG_HOME
 export XDG_CACHE_HOME=~/.cache
 export XDG_DATA_HOME=~/.local/share
 export XDG_STATE_HOME=~/.local/state
-export EDITOR=vim
-export VISUAL=vim
+export EDITOR=nvim
+export VISUAL=nvim
 
 # These are used by Apple in /etc/zshrc, which is sourced _before_ .zshrc
 # Wouldn't have to go in .zprofile otherwise.

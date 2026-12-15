@@ -49,5 +49,8 @@ if ! zgenom saved; then
   # syntax highlight must be last
   zgenom load zsh-users/zsh-syntax-highlighting
 
+  # lazy… it's actually recommended to do it here, if you believe me!
+  (( $+commands[nvim] )) && nvim --headless "+Lazy! sync" +qa &>/dev/null &!
+
   zgenom save
 fi

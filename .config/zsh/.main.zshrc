@@ -38,7 +38,7 @@ function precmd() {
 # http://chneukirchen.org/blog/archive/2012/02/10-new-zsh-tricks-you-may-not-know.html
 # This will make C-z on the command line resume vi again, so you can toggle between them easily. Even if you typed something already!
 foreground-vi() {
-    fg %vi
+    fg %?vim
 }
 zle -N foreground-vi
 bindkey '^Z' foreground-vi
