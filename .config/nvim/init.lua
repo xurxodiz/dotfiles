@@ -1,6 +1,6 @@
 -- ported from the previous vimrc
 
--- plugins are managed by lazypath
+-- plugins are managed by lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
   vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable",
@@ -18,8 +18,7 @@ require("lazy").setup({
     opts = {
       ensure_installed = { "expert", "elp", "basedpyright", "ruff", "lua-language-server" },
       run_on_start = true,  -- install missing servers on start
-      auto_update = true,
-      debounce_hours = 168
+      -- updates weekly from .plugins.zsh as everything else
     },
   },
 }, {
