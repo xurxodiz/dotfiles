@@ -28,7 +28,7 @@ function precmd() {
   # Write the last command if successful, using the history buffered by
   # zshaddhistory().
   if [[ $? == 0 && -n $LASTHIST && -n $HISTFILE ]] ; then
-    print -sr -- ${=${LASTHIST%%'\n'}}
+    print -sr -- "${LASTHIST%$'\n'}"
   fi
 }
 
@@ -51,10 +51,8 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls -1 --color=always $realpath'
 # switch group using `,` and `.`
 zstyle ':fzf-tab:*' switch-group ',' '.'
 
-
+# xan (bash-style completion, needs bashcompinit first)
 autoload -Uz bashcompinit && bashcompinit
-
-# xan
 function __xan {
     xan compgen "$1" "$2" "$3"
 }

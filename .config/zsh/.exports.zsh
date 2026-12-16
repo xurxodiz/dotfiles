@@ -17,8 +17,9 @@ export FZF_DEFAULT_OPTS="-m -1 -0 --history=$XDG_STATE_HOME/fzf/history --revers
 export FZF_COMPLETION_OPTS="--preview=\"file -b {}\" --preview-window=down:1"
 export FZF_CTRL_R_OPTS="--preview 'echo {}' --preview-window down:3:wrap:hidden"
 export FZF_ALT_C_OPTS="--preview 'ls -A {}' --preview-window right:25%:hidden"
-export FZF_DEFAULT_COMMAND='rg --hidden --follow -uuu --files --no-messages'
+export FZF_DEFAULT_COMMAND="rg --files --hidden --follow --glob '!.git'"
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers {}'"
 
 # HISTFILE is used by interactive shells only.
 # Plus, sub shells & external commands don't need this var.
@@ -43,12 +44,6 @@ mkdir -p $XDG_DATA_HOME/wget
 
 # docker xdg
 export DOCKER_CONFIG="$XDG_CONFIG_HOME"/docker
-
-# node repl history xdg
-export NODE_REPL_HISTORY="$XDG_DATA_HOME"/node_repl_history
-
-# npm xdg
-export NPM_CONFIG_USERCONFIG=$XDG_CONFIG_HOME/npm/npmrc
 
 # postgresql history xdg
 export PSQL_HISTORY="$XDG_DATA_HOME/psql_history"

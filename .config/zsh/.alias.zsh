@@ -10,7 +10,7 @@ zstyle -e ':completion:*:*:git-add:argument-rest:*' tag-order \
 alias more='less'
 
 # go to git repo root
-alias groot="cd $(git root)"
+alias groot='cd "$(git root)"'
 
 # gron
 alias ungron="gron --ungron"
@@ -45,3 +45,5 @@ alias ll="ls -lisah"
 
 # get on with the times
 alias vim=nvim vi=nvim
+
+alias running='pgrep -ifl'
