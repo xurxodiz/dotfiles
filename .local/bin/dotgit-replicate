@@ -6,7 +6,7 @@ BACKUP="$HOME/.dotfiles-backup"
 
 dotgit() { git --git-dir="$DOTFILES" --work-tree="$HOME" "$@"; }
 
-echo "Installing Homebrew packages..."
+echo "Looking for Homebrew..."
 brew_bin=""
 for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
     if [ -x "$b" ]; then
@@ -18,6 +18,7 @@ if [ -z "$brew_bin" ]; then
     echo "Homebrew not found. Install it from https://brew.sh, then run this again." >&2
     exit 1
 fi
+echo "Homebrew found!"
 
 # add brew and mise (if exists) into PATH
 eval "$("$brew_bin" shellenv)"
@@ -27,7 +28,7 @@ PATH="$HOME/.local/bin:$PATH"   # where mise's own installer puts mise
 cd "$HOME"
 
 echo "Cloning bare dotfiles repo..."
-git clone --bare https://github.com/xurxodiz/dotfiles.git $DOTFILES
+git clone --bare https://github.com/xurxodiz/dotfiles.git "$DOTFILES"
 dotgit config --local status.showUntrackedFiles no
 echo "Cloned."
 
@@ -59,6 +60,6 @@ echo "Installing tools..."
 echo "Mise tools installed."
 
 
-echo "Installing zgenom (plus oh-my-zsh and plugins) in the background..."
+echo "Installing zgenom, oh-my-zsh and plugins..."
 zsh -il -c exit
-echo "Triggered. It will continue in the background. Give it a minute."
+echo "Done. Updates will continue in the background. Open a new terminal."
