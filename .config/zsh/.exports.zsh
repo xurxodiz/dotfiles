@@ -1,9 +1,8 @@
 # ensure uniqueness (no duplicates)
 typeset -U path PATH
 
-# some utility scripts are useful to have in ~/bin
-# some scripts (stack) install things in ~/.local/bin
-path=($HOME/bin $HOME/.local/bin $path)
+# personal scripts, and mise if installed by mise.run
+path=($HOME/.local/bin $path)
 
 # -R makes it support ANSI colors
 # -F makes it exit automatically if one screen only
