@@ -30,6 +30,27 @@ boop () {
   return $last
 }
 
+# kill by pid, :port or name, asking first; force it if it won't stop
+murder() {
+  local -U pids
+  case $1 in
+    (<->)   pids=($1) ;;                                   # murder 123
+    (:<->)  pids=(${(f)"$(lsof -ti $1)"}) ;;               # murder :3000
+    ('')    print -u2 "usage: murder <pid | :port | name>"; return 1 ;;
+    (*)     pids=(${(f)"$(pgrep -if -- $1)"}) ;;           # murder ruby
+  esac
+  local pid i
+  for pid in $pids; do
+    [[ $pid == $$ ]] && continue
+    read -q "?murder $(ps -o command= -p $pid) (pid $pid)? " || { print; continue }
+    print
+    kill $pid 2>/dev/null
+    # give it 3 seconds to stop, then force it
+    for i in {1..30}; do kill -0 $pid 2>/dev/null || continue 2; sleep 0.1; done
+    kill -9 $pid
+  done
+}
+
 function mkcd { mkdir -p "$1"; cd "$1"; }
 
 # integrate fzf with z
