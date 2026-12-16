@@ -1,20 +1,20 @@
 [alias]
-	add-existing = add -u
+	# stage only existing files, not untracked
+	addex = add -u
 	# check how the merge of dev into master will go: git dry-merge dev master
 	dry-merge = "!f() { git merge-tree `git merge-base $2 $1` $2 $1; }; f"
 	fresh = clean -fX
 	# Allows you to easily pick what to rebase
 	frbi = "!f() { git rebase -i $(git log --pretty=oneline --color=always | fzf --ansi | cut -d ' ' -f1)^ ; }; f"
 	hist = log --pretty=format:\"%Cred%h%Creset %C(yellow)%ad%Creset %s%Cgreen%d%Creset %C(blue)[%an]%Creset\" --graph --date=iso
-	iff = !git diff $(git merge-base HEAD integration) HEAD
-	jedi = push --force
+	# changes on this branch since it split from main, or from the branch given
+	iff = "!f() { git diff \"${1:-main}...HEAD\"; }; f"
+	jedi = push --force --force-with-lease --force-if-includes
 	last-touched = "!f() { FILES=\"$(git ls-tree --name-only HEAD .)\"; MAXLEN=0; IFS=\"$(printf '\\n\\b')\"; for f in $FILES; do if [ ${#f} -gt $MAXLEN ]; then MAXLEN=${#f}; fi; done; for f in $FILES; do str=\"$(git log -1 --color=always --pretty=format:\"%C(green)%cr%Creset %x09 %C(cyan)%h%Creset %s %C(yellow)(%cn)%Creset\" $f)\"; printf \"%-${MAXLEN}s -- %s\\n\" \"$f\" \"$str\"; done; }; f"
 	lg = log --pretty=format:\"%Cred%h%Creset%Cgreen%d%Creset %s %C(blue)<%an>%Creset %C(yellow)[%ad]%Creset\" --graph --date=short
 	lga = !git lg --all
 	lgm = !git lg --first-parent --merges
 	ls = !git ls-tree --full-tree -r --name-only HEAD
-	miff = !git diff $(git merge-base HEAD master) HEAD
-	maiff = !git diff $(git merge-base HEAD main) HEAD
 	remote-branches = remote show origin
 	root = rev-parse --show-toplevel
 	# git show-diff feature main -> lists commits in feature branch not in main branch
@@ -33,9 +33,6 @@
 [branch]
 	sort = -committerdate
 
-[color]
-	ui = true
-
 [column]
 	ui = auto
 
@@ -46,15 +43,14 @@
 	pager = delta
 
 [delta]
-	features = navigate
 	hunk-header-style = omit
 	line-numbers = true
 	line-numbers-left-format = "{nm:>3} "
 	line-numbers-right-format = "{np:>3} "
 	max-line-length = 0
-	minus-color = normal "#340001"
+	minus-style = normal "#340001"
 	navigate = true
-	plus-color = syntax "#012800"
+	plus-style = syntax "#012800"
 	side-by-side = true
 	syntax-theme = Monokai Extended
 
@@ -63,6 +59,7 @@
 	colorMoved = plain
 	mnemonicPrefix = true
 	renames = true
+	colorMovedWS = allow-indentation-change
 
 [fetch]
 	all = true
@@ -107,7 +104,7 @@
 	sort = version:refname
 
 [url "https://github.com"]
-        insteadOf = git://github.com
+	insteadOf = git://github.com
 
 # This will replace "https://github.com" with "git@github.com" in the remote URL, but only when pushing (so it uses ssh for push)
 [url "git@github.com:"]
