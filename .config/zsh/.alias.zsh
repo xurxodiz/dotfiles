@@ -10,23 +10,14 @@ zstyle -e ':completion:*:*:git-add:argument-rest:*' tag-order \
 alias more='less'
 
 # go to git repo root
-alias groot='cd $(git root)'
+alias groot="cd $(git root)"
 
 # gron
 alias ungron="gron --ungron"
 
-# useful
-alias ..='cd ..'
-alias ...="cd ../.."
-
 sandbox () {
-  cd "$(mktemp -d)"
-  chmod -R 0700 .
-  if [[ $# -eq 1 ]]; then
-    \mkdir -p "$1"
-    cd "$1"
-    chmod -R 0700 .
-  fi
+  cd "$(mktemp -d)" || return
+  [[ -n $1 ]] && mkdir -p "$1" && cd "$1"
 }
 
 boop () {
@@ -36,12 +27,10 @@ boop () {
   else
     say damnit
   fi
-  $(exit "$last")
+  return $last
 }
 
 function mkcd { mkdir -p "$1"; cd "$1"; }
-
-alias _="cd $(mktemp -d) ; "
 
 # integrate fzf with z
 unalias z 2>/dev/null

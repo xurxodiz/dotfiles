@@ -12,48 +12,32 @@ export PAGER='less -RF'
 # theme works in its own way
 export VIRTUAL_ENV_DISABLE_PROMPT=1
 
-# for ls to display colors
-unset LSCOLORS
-
 # FZF
+mkdir -p $XDG_STATE_HOME/fzf
 export FZF_DEFAULT_OPTS="-m -1 -0 --history=$XDG_STATE_HOME/fzf/history --reverse --min-height 15 --bind '?:toggle-preview' --color=dark"
 export FZF_COMPLETION_OPTS="--preview=\"file -b {}\" --preview-window=down:1"
 export FZF_CTRL_R_OPTS="--preview 'echo {}' --preview-window down:3:wrap:hidden"
 export FZF_ALT_C_OPTS="--preview 'ls -A {}' --preview-window right:25%:hidden"
-if hash rg 2>/dev/null; then
-    export FZF_DEFAULT_COMMAND='rg --hidden --follow -uuu --files --no-messages'
-fi
+export FZF_DEFAULT_COMMAND='rg --hidden --follow -uuu --files --no-messages'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 
-export HISTSIZE=10000
-export SAVEHIST=10000
 # HISTFILE is used by interactive shells only.
 # Plus, sub shells & external commands don't need this var.
 # Hence, we put it in .zshrc and don't export it.
 HISTFILE=$XDG_STATE_HOME/zsh/history
 # it's not created automatically and history won't be saved otherwise
-mkdir -p `dirname $HISTFILE`
-# Allow you to review before history expansion is executed (eg sudo !!)
-setopt HIST_VERIFY
+mkdir -p ${HISTFILE:h}
 
 # jumping around with z
-export _Z_DATA="$XDG_STATE_HOME/.z"
+export ZSHZ_DATA="$XDG_STATE_HOME/.z"
 
 # history of less
 export LESSHISTFILE="$XDG_STATE_HOME"/less/history
-mkdir -p `dirname $LESSHISTFILE`
+mkdir -p ${LESSHISTFILE:h} 
 
 # moves python history into XDG_STATE_HOME
-export PYTHONSTARTUP=$XDG_CONFIG_HOME/python/pythonrc
-
-# android stuff
-export ANDROID_SDK_ROOT=$XDG_DATA_HOME/android
-export ANDROID_EMULATOR_HOME=$XDG_DATA_HOME/android
-export ANDROID_SDK_HOME=$XDG_DATA_HOME/android
-export ANDROID_HOME="$XDG_DATA_HOME"/android
-
-# by default only goes there if existing, trying to force it…
-export ZSH_PIP_CACHE_FILE=$XDG_CACHE_HOME/pip/zsh-cache
+mkdir -p $XDG_STATE_HOME/python
+export PYTHONSTARTUP=$XDG_STATE_HOME/python/history
 
 # force wget to use XDG
 mkdir -p $XDG_DATA_HOME/wget
@@ -73,6 +57,3 @@ export PSQL_HISTORY="$XDG_DATA_HOME/psql_history"
 
 # hex xdg
 export MIX_XDG=1
-
-# omz cache
-export ZSH_COMPDUMP=$XDG_CACHE_HOME/.zcompdump

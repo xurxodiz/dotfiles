@@ -35,8 +35,8 @@ if ! zgenom saved; then
   zgenom ohmyzsh plugins/git
   zgenom ohmyzsh plugins/gitfast
   zgenom ohmyzsh plugins/mise
-  zgenom ohmyzsh plugins/pip
   zgenom ohmyzsh plugins/python
+  zgenom ohmyzsh plugins/uv
   zgenom ohmyzsh plugins/z
 
   # third-party plugins
