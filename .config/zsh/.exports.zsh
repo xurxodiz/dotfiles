@@ -28,19 +28,18 @@ HISTFILE=$XDG_STATE_HOME/zsh/history
 mkdir -p ${HISTFILE:h}
 
 # jumping around with z
-export ZSHZ_DATA="$XDG_STATE_HOME/.z"
+export ZSHZ_DATA="$XDG_STATE_HOME/z"
 
-# history of less
-export LESSHISTFILE="$XDG_STATE_HOME"/less/history
-mkdir -p ${LESSHISTFILE:h} 
-
-# moves python history into XDG_STATE_HOME
+# python 3.13+ reads PYTHON_HISTORY
 mkdir -p $XDG_STATE_HOME/python
-export PYTHONSTARTUP=$XDG_STATE_HOME/python/history
+export PYTHON_HISTORY=$XDG_STATE_HOME/python/history
+# pythonrc handles older ones (macOS)
+export PYTHONSTARTUP=$XDG_CONFIG_HOME/python/pythonrc
 
-# force wget to use XDG
+# wget only reads its config from here if told to
+export WGETRC=$XDG_CONFIG_HOME/wget/wgetrc
+# there, we use this folder for hsts, so we need to make sure it exists
 mkdir -p $XDG_DATA_HOME/wget
-export hsts_file="$XDG_DATA_HOME/wget/hsts"
 
 # docker xdg
 export DOCKER_CONFIG="$XDG_CONFIG_HOME"/docker
