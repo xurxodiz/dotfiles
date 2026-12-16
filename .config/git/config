@@ -20,6 +20,7 @@
 	# git show-diff feature main -> lists commits in feature branch not in main branch
 	show-diff = "!f() { git lg --no-merges $1 ^$2; }; f"
 	show-status = show --name-status
+	siff = diff --staged
 	undo-add = reset
 	undo-changes = restore --staged --worktree --
 	undo-changes-all = restore --staged --worktree .
