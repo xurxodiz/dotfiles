@@ -1,0 +1,23 @@
+# older pythons (eg macOS's) ignore PYTHON_HISTORY
+# so we point their history at XDG_STATE_HOME too
+import sys
+
+if sys.version_info < (3, 13):
+    def _xdg_history():
+        import atexit, os, readline, rlcompleter
+
+        # separate file: macOS's readline (libedit) uses a different format
+        path = os.environ["PYTHON_HISTORY"] + "-libedit"
+        try:
+            readline.read_history_file(path)
+        except OSError:
+            pass
+        atexit.register(readline.write_history_file, path)
+
+        # what site.py's hook does, minus writing ~/.python_history
+        if "libedit" in (readline.__doc__ or ""):
+            readline.parse_and_bind("bind ^I rl_complete")
+        else:
+            readline.parse_and_bind("tab: complete")
+
+    sys.__interactivehook__ = _xdg_history
