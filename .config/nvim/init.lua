@@ -11,7 +11,7 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
   { "junegunn/fzf" },
   { "neovim/nvim-lspconfig" },
-  { "mason-org/mason.nvim", opts = {} },
+  { "mason-org/mason.nvim", opts = { PATH = "append" } },
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
     dependencies = { "mason-org/mason.nvim" },
