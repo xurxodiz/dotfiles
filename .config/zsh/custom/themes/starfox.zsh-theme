@@ -39,7 +39,7 @@ _directory_name() {
 # one call to get all git info needed!
 # will show git branch (green), dirty marker and unpushed arrows, in brackets
 _git_info() {
-    local st line oid="" branch="" ahead="" behind=""dirty=""
+    local st line oid="" branch="" ahead="" behind="" dirty=""
     st=$(git --no-optional-locks status --porcelain=v2 --branch 2>/dev/null) || return
 
     for line in ${(f)st}; do
