@@ -8,7 +8,7 @@ setopt prompt_subst
 
 # escape % so prompt expansion shows it literally
 _esc() {
-    echo ${1//\%/%%}
+    print -r -- "${1//\%/%%}"
 }
 
 _directory_name() {
@@ -33,7 +33,7 @@ _directory_name() {
         current=$(_esc ${${(%):-%1~}#/})
     fi
     # base folder in magenta, intermediate path in cyan, current folder in yellow
-    echo "%F{magenta}$base%F{cyan}$mid%F{yellow}$current%f"
+    print -r -- "%F{magenta}$base%F{cyan}$mid%F{yellow}$current%f"
 }
 
 # one call to get all git info needed!
@@ -67,12 +67,12 @@ _git_info() {
     fi
     [[ -n $dirty ]] && info+="%F{yellow}⚡"
 
-    echo " (%F{green}$info%f$push)"
+    print -r -- " (%F{green}$info%f$push)"
 }
 
 # template for active env
 _vsn_segment() {
-    echo " (%F{blue}$1 $(_esc $2)%f)"
+    print -r -- " (%F{blue}$1 $(_esc $2)%f)"
 }
 
 # does the directory contain such files?
@@ -90,7 +90,7 @@ _is_in_project() {
 # is tool X in mise PATH?
 _mise_version() {
     local bin=${path[(r)*/mise/installs/$1/*]}
-    [[ -n $bin ]] && echo ${${bin#*/installs/$1/}%%/*}
+    [[ -n $bin ]] && print -r -- ${${bin#*/installs/$1/}%%/*}
 }
 
 _vsn_elixir() {
