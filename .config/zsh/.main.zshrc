@@ -30,6 +30,9 @@ function precmd() {
   if [[ $? == 0 && -n $LASTHIST && -n $HISTFILE ]] ; then
     print -sr -- "${LASTHIST%$'\n'}"
   fi
+  # clear this variable after saving it
+  # (arrow up still retrieves, it's a different history)
+  LASTHIST=
 }
 
 # http://chneukirchen.org/blog/archive/2012/02/10-new-zsh-tricks-you-may-not-know.html
