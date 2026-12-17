@@ -69,9 +69,6 @@
 [help]
 	autocorrect = prompt
 
-[include]
-	path = local.config
-
 [init]
 	defaultBranch = main
 
@@ -111,3 +108,7 @@
 
 [user]
 	name = Jorge Diz Pico
+
+# must be last for overrides
+[include]
+	path = local.config
