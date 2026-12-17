@@ -4,6 +4,10 @@ typeset -U path PATH
 # personal scripts, and mise if installed by mise.run
 path=($HOME/.local/bin $path)
 
+# get on with the times
+export EDITOR=nvim
+export VISUAL=nvim
+
 # -R makes it support ANSI colors
 # -F makes it exit automatically if one screen only
 export PAGER='less -RF'
