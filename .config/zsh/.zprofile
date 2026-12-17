@@ -13,11 +13,9 @@ export XDG_STATE_HOME=~/.local/state
 export EDITOR=nvim
 export VISUAL=nvim
 
-# These are used by Apple in /etc/zshrc, which is sourced _before_ .zshrc
-# Wouldn't have to go in .zprofile otherwise.
-# We could put them in .zshenv, but that file is best kept as small as possible.
-export SHELL_SESSION_DIR=$XDG_STATE_HOME/zsh/sessions
-export SHELL_SESSION_FILE=$SHELL_SESSION_DIR/$TERM_SESSION_ID
+# Terminal app ignores any SHELL_SESSION_DIR we set
+# and writes to $ZDOTDIR/.zsh_sessions; the only option is to turn the feature off.
+export SHELL_SESSIONS_DISABLE=1
 
 # Add homebrew to PATH for both Silicon and Intel chips
 for brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
