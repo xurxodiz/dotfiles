@@ -99,10 +99,7 @@
 [tag]
 	sort = version:refname
 
-[url "https://github.com"]
-	insteadOf = git://github.com
-
-# This will replace "https://github.com" with "git@github.com" in the remote URL, but only when pushing (so it uses ssh for push)
+# This will replace "https://github.com/" with "git@github.com" in the remote URL, but only when pushing (so it uses ssh for push)
 [url "git@github.com:"]
 	pushInsteadOf = https://github.com/
 
