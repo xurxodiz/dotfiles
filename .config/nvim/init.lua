@@ -16,7 +16,7 @@ require("lazy").setup({
     "WhoIsSethDaniel/mason-tool-installer.nvim",
     dependencies = { "mason-org/mason.nvim" },
     opts = {
-      ensure_installed = { "expert", "elp", "basedpyright", "ruff", "lua-language-server" },
+      ensure_installed = { "expert", "basedpyright", "ruff", "lua-language-server" },
       run_on_start = true,  -- install missing servers on start
       -- updates weekly from .plugins.zsh as everything else
     },
