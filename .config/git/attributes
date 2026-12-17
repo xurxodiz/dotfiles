@@ -20,5 +20,7 @@
 *.rb    diff=ruby
 *.rake  diff=ruby
 *.rs    diff=rust
-*.lisp  diff=lisp
-*.el    diff=lisp
+*.lisp  diff=scheme
+*.el    diff=scheme
+*.sh    diff=bash
+*.zsh   diff=bash
