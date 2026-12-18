@@ -3,7 +3,7 @@ set -eu
 
 # a fresh Mac has no .zshenv yet, so XDG_DATA_HOME may be yet unset here
 DOTFILES="${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles"
-BACKUP="${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles-backup"
+BACKUP="${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
 dotgit() { git --git-dir="$DOTFILES" --work-tree="$HOME" "$@"; }
 
@@ -28,26 +28,34 @@ PATH="$HOME/.local/bin:$PATH"   # where mise's own installer puts mise
 # better make sure
 cd "$HOME"
 
-echo "Cloning bare dotfiles repo..."
-git clone --bare https://github.com/xurxodiz/dotfiles.git "$DOTFILES"
+if [ -d "$DOTFILES" ]; then
+    echo "Dotfiles repo already at $DOTFILES, not cloning."
+else
+    echo "Cloning bare dotfiles repo..."
+    git clone --bare https://github.com/xurxodiz/dotfiles.git "$DOTFILES"
+    echo "Cloned."
+fi
+
+# ensure the following, regardless if it existed
 dotgit config --local status.showUntrackedFiles no
 # bare clones have no fetch refspec: without it origin/* is never updated
 dotgit config --local remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
 dotgit fetch --quiet origin
 dotgit branch --quiet --set-upstream-to="origin/$(dotgit symbolic-ref --short HEAD)"
-echo "Cloned."
 
 echo "Checking out dotfiles..."
 if ! dotgit checkout 2>/dev/null; then
     echo "Clashing files. Backing up to $BACKUP..."
-    dotgit checkout 2>&1 | awk '/^\t/ { sub(/^\t/, ""); print }' | while IFS= read -r f; do
-        mkdir -p "$BACKUP/$(dirname "$f")"
-        mv "$f" "$BACKUP/$f"
+    # every path the repo tracks that already exists here gets moved aside
+    dotgit ls-tree -r --name-only HEAD | while IFS= read -r f; do
+        if [ -e "$f" ] || [ -L "$f" ]; then
+            mkdir -p "$BACKUP/$(dirname "$f")"
+            mv "$f" "$BACKUP/$f"
+        fi
     done
-    echo "Attempting to check out again..."
     dotgit checkout
-    echo "Checked out."
 fi
+echo "Checked out."
 
 echo "Installing Homebrew packages..."
 brew bundle install --file "$HOME/.config/brew/Brewfile"
