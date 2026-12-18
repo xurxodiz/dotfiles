@@ -9,16 +9,25 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-  { "junegunn/fzf" },
   { "neovim/nvim-lspconfig" },
   { "mason-org/mason.nvim", opts = { PATH = "append" } },
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
     dependencies = { "mason-org/mason.nvim" },
     opts = {
-      ensure_installed = { "expert", "basedpyright", "ruff", "lua-language-server" },
-      run_on_start = true,  -- install missing servers on start
-      -- updates weekly from .plugins.zsh as everything else
+      ensure_installed = { "expert", "basedpyright", "ruff", "lua-language-server" }
+    },
+  },
+  {
+    "ibhagwan/fzf-lua",
+    opts = {},
+    keys = {
+      { "<leader>ff", function() require("fzf-lua").files() end,                 desc = "Find files" },
+      { "<leader>fg", function() require("fzf-lua").live_grep() end,             desc = "Grep" },
+      { "<leader>fb", function() require("fzf-lua").buffers() end,               desc = "Buffers" },
+      { "<leader>fr", function() require("fzf-lua").lsp_references() end,        desc = "References" },
+      { "<leader>fs", function() require("fzf-lua").lsp_document_symbols() end,  desc = "Symbols" },
+      { "<leader>fd", function() require("fzf-lua").diagnostics_document() end,  desc = "Diagnostics" },
     },
   },
 }, {
@@ -63,7 +72,9 @@ map("i", "<M-f>", "<S-Right>")  -- alt+right: word forward
 map("i", "<M-d>", "<C-o>dw")    -- alt+del: delete next word
 map("i", "<M-BS>", "<C-w>")     -- alt+backspace: delete previous word
 map("i", "<C-a>", "<Home>")     -- cmd+left: start of line
-map("i", "<C-e>", "<End>")      -- cmd+right: end of line
+map("i", "<C-e>", function()    -- cmd+right: end of line (or close completion popup)
+  return vim.fn.pumvisible() == 1 and "<C-e>" or "<End>"
+end, { expr = true })
 map("i", "<C-d>", "<Del>")      -- del: delete next char
 -- cmd+backspace sends ^U, which already deletes back to start of line
 
@@ -107,5 +118,5 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- Format the current file with its language server: \f
-vim.keymap.set("n", "<leader>f", vim.lsp.buf.format, { desc = "Format file" })
+-- Format the current file with its language server: \=
+vim.keymap.set("n", "<leader>=", vim.lsp.buf.format, { desc = "Format file" })
