@@ -12,6 +12,8 @@
 *.xhtml diff=html
 *.ex    diff=elixir
 *.exs   diff=elixir
+*.erl   diff=erlang
+*.hrl   diff=erlang
 *.go    diff=golang
 *.php   diff=php
 *.pl    diff=perl
@@ -24,3 +26,4 @@
 *.el    diff=scheme
 *.sh    diff=bash
 *.zsh   diff=bash
+

@@ -61,6 +61,9 @@
 	mnemonicPrefix = true
 	colorMovedWS = allow-indentation-change
 
+[diff "erlang"]
+	xfuncname = "^[a-z][A-Za-z0-9_@]*\\(.*->"
+
 [fetch]
 	all = true
 	prune = true
