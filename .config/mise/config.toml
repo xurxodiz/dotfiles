@@ -25,7 +25,6 @@ lima = "latest"
 bat = "latest"
 delta = { version = "latest", os = "macos/arm64" }
 "github:dandavison/delta" = { version = "0.18.2", os = "macos/x64" }
-direnv = "latest"
 fd = "latest"
 fzf = "latest"
 gron = "latest"

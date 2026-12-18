@@ -34,7 +34,6 @@ if ! zgenom saved; then
 
   # oh-my-zsh plugins
   zgenom ohmyzsh plugins/colored-man-pages
-  zgenom ohmyzsh plugins/direnv
   zgenom ohmyzsh plugins/docker
   zgenom ohmyzsh plugins/docker-compose
   zgenom ohmyzsh plugins/fzf

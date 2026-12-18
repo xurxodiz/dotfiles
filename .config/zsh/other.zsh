@@ -5,7 +5,7 @@
 
 # HISTFILE is used by interactive shells only.
 # Plus, sub shells & external commands don't need this var.
-# Hence, we put it in .zshrc and don't export it.
+# Hence, we don't export it.
 HISTFILE=$XDG_STATE_HOME/zsh/history
 
 # sensible history options
