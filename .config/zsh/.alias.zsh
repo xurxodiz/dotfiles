@@ -44,12 +44,14 @@ murder() {
     ('')    print -u2 "usage: murder <pid | :port | name>"; return 1 ;;
     (*)     pids=(${(f)"$(pgrep -if -- $1)"}) ;;           # murder ruby
   esac
+  (( $#pids )) || { print -u2 "murder: nothing matches '$1'"; return 1 }
   local pid i
   for pid in $pids; do
     [[ $pid == $$ ]] && continue
     read -q "?murder $(ps -o command= -p $pid) (pid $pid)? " || { print; continue }
     print
-    kill $pid 2>/dev/null
+    # if it fails (eg not our process), kill -9 won't work either
+    kill $pid || continue
     # give it 3 seconds to stop, then force it
     for i in {1..30}; do kill -0 $pid 2>/dev/null || continue 2; sleep 0.1; done
     kill -9 $pid
