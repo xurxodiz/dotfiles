@@ -108,4 +108,4 @@
 
 # must be last for overrides
 [include]
-	path = local.config
+	path = config.local

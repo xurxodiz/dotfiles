@@ -76,6 +76,13 @@ echo "Applying macOS settings..."
 sh "$HOME/.local/bin/macos-defaults"
 echo "Applied."
 
+# per-machine git identity (untracked; *.local is ignored globally)
+if [ ! -e "$HOME/.config/git/config.local" ]; then
+    printf "Email for git commits on this Mac: "
+    read -r email
+    git config --file "$HOME/.config/git/config.local" user.email "$email"
+fi
+
 echo "Installing zgenom, oh-my-zsh and plugins..."
 zsh -il -c exit
 echo "Done. Updates will continue in the background. Open a new terminal."

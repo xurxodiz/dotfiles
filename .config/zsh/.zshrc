@@ -8,4 +8,4 @@ source $ZDOTDIR/.plugins.zsh
 source $ZDOTDIR/.main.zshrc
 source $ZDOTDIR/.alias.zsh
 
-[[ -r $ZDOTDIR/.local.zshrc ]] && source $ZDOTDIR/.local.zshrc
+[[ -r $ZDOTDIR/zshrc.local ]] && source $ZDOTDIR/zshrc.local
