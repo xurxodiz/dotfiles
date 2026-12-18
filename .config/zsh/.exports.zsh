@@ -34,6 +34,13 @@ export PYTHON_AUTO_VRUN_RECURSIVE=true
 # The XDG block
 # ------
 
+# folders these tools need but won't create themselves:
+# fzf, erl and python history, wget hsts, zsh history
+() {
+    local d
+    for d; do [[ -d $d ]] || mkdir -p $d; done
+} $XDG_STATE_HOME/{fzf,erlang,python,zsh} $XDG_DATA_HOME/wget
+
 # claude
 export CLAUDE_CONFIG_DIR=$XDG_CONFIG_HOME/claude
 
@@ -44,7 +51,6 @@ export COPILOT_HOME=$XDG_CONFIG_HOME/copilot
 export DOCKER_CONFIG="$XDG_CONFIG_HOME"/docker
 
 # erl / iex: keep shell history across sessions, in XDG state
-mkdir -p $XDG_STATE_HOME/erlang
 export ERL_AFLAGS="-kernel shell_history enabled -kernel shell_history_path '\"$XDG_STATE_HOME/erlang/history\"'"
 
 # homebrew
@@ -59,7 +65,6 @@ export KUBECONFIG=$XDG_CONFIG_HOME/kube/config
 export KUBECACHEDIR=$XDG_CACHE_HOME/kube
 
 # python 3.13+ reads PYTHON_HISTORY
-mkdir -p $XDG_STATE_HOME/python
 export PYTHON_HISTORY=$XDG_STATE_HOME/python/history
 # pythonrc handles older ones (macOS)
 export PYTHONSTARTUP=$XDG_CONFIG_HOME/python/pythonrc
@@ -70,7 +75,6 @@ export RIPGREP_CONFIG_PATH=$XDG_CONFIG_HOME/ripgrep/config
 # wget only reads its config from here if told to
 export WGETRC=$XDG_CONFIG_HOME/wget/wgetrc
 # there, we use this folder for hsts, so we need to make sure it exists
-mkdir -p $XDG_DATA_HOME/wget
 
 # wine
 export WINEPREFIX=$XDG_DATA_HOME/wine
@@ -80,8 +84,6 @@ export WINEPREFIX=$XDG_DATA_HOME/wine
 # Plus, sub shells & external commands don't need this var.
 # Hence, we put it in .zshrc and don't export it.
 HISTFILE=$XDG_STATE_HOME/zsh/history
-# it's not created automatically and history won't be saved otherwise
-mkdir -p ${HISTFILE:h}
 
 # jumping around with z
 export ZSHZ_DATA="$XDG_STATE_HOME/z"
