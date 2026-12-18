@@ -25,6 +25,40 @@ export FZF_DEFAULT_COMMAND="rg --files --hidden --follow --glob '!.git'"
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers {}'"
 
+# activate a project's .venv on cd (oh-my-zsh python plugin),
+# so editors started there use its tools, e.g. the project's ruff
+export PYTHON_AUTO_VRUN=true
+export PYTHON_AUTO_VRUN_RECURSIVE=true
+
+# ------
+# The XDG block
+# ------
+
+# docker
+export DOCKER_CONFIG="$XDG_CONFIG_HOME"/docker
+
+# hex
+export MIX_XDG=1
+
+# kubernetes
+export KUBECONFIG=$XDG_CONFIG_HOME/kube/config
+export KUBECACHEDIR=$XDG_CACHE_HOME/kube
+
+# python 3.13+ reads PYTHON_HISTORY
+mkdir -p $XDG_STATE_HOME/python
+export PYTHON_HISTORY=$XDG_STATE_HOME/python/history
+# pythonrc handles older ones (macOS)
+export PYTHONSTARTUP=$XDG_CONFIG_HOME/python/pythonrc
+
+# wget only reads its config from here if told to
+export WGETRC=$XDG_CONFIG_HOME/wget/wgetrc
+# there, we use this folder for hsts, so we need to make sure it exists
+mkdir -p $XDG_DATA_HOME/wget
+
+# wine
+export WINEPREFIX=$XDG_DATA_HOME/wine
+
+# zsh
 # HISTFILE is used by interactive shells only.
 # Plus, sub shells & external commands don't need this var.
 # Hence, we put it in .zshrc and don't export it.
@@ -34,25 +68,3 @@ mkdir -p ${HISTFILE:h}
 
 # jumping around with z
 export ZSHZ_DATA="$XDG_STATE_HOME/z"
-
-# python 3.13+ reads PYTHON_HISTORY
-mkdir -p $XDG_STATE_HOME/python
-export PYTHON_HISTORY=$XDG_STATE_HOME/python/history
-# pythonrc handles older ones (macOS)
-export PYTHONSTARTUP=$XDG_CONFIG_HOME/python/pythonrc
-
-# activate a project's .venv on cd (oh-my-zsh python plugin),
-# so editors started there use its tools, e.g. the project's ruff
-export PYTHON_AUTO_VRUN=true
-export PYTHON_AUTO_VRUN_RECURSIVE=true
-
-# wget only reads its config from here if told to
-export WGETRC=$XDG_CONFIG_HOME/wget/wgetrc
-# there, we use this folder for hsts, so we need to make sure it exists
-mkdir -p $XDG_DATA_HOME/wget
-
-# docker xdg
-export DOCKER_CONFIG="$XDG_CONFIG_HOME"/docker
-
-# hex xdg
-export MIX_XDG=1
