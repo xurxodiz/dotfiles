@@ -1,5 +1,13 @@
 # manage dotfiles
-dotgit() { git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME" "$@" }
+dotgit() {
+  # the work tree is $HOME: anything that deletes untracked files would wipe it
+  case $1 in
+    (clean|wipe|fresh)
+      print -u2 "dotgit: refusing '$1', the work tree is \$HOME"
+      return 1 ;;
+  esac
+  git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME" "$@"
+}
 # complete like git, inside the dotfiles repo
 _dotgit() { local -x GIT_DIR="$HOME/.dotfiles" GIT_WORK_TREE="$HOME"; local service=git; _git "$@" }
 compdef _dotgit dotgit
