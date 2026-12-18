@@ -9,9 +9,6 @@ zstyle -e ':completion:*:*:git-add:argument-rest:*' tag-order \
 
 alias more='less'
 
-# go to git repo root
-alias groot='cd "$(git root)"'
-
 # gron
 alias ungron="gron --ungron"
 
@@ -51,14 +48,12 @@ murder() {
   done
 }
 
-function mkcd { mkdir -p "$1"; cd "$1"; }
-
 # integrate fzf with z
 unalias z 2>/dev/null
 z() {
   (( $# )) && zshz "$@" 2>/dev/null && return
   local dir
-  dir=$(zshz -l 2>&1 | fzf --height 40% --nth 2.. --reverse --inline-info +s --tac --query "${*##-* }" | sed 's/^[0-9,.]* *//')
+  dir=$(zshz -l 2>&1 | fzf --height 40% --nth 2.. --inline-info +s --tac --query "${*##-* }" | sed 's/^[0-9,.]* *//')
   [[ -n $dir ]] && cd "$dir"
 }
 
