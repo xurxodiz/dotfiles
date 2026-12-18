@@ -57,8 +57,9 @@ if ! zgenom saved; then
       mise self-update -y
     fi
     mise upgrade
+    mise prune -y
     nvim --headless "+Lazy! sync" "+MasonToolsUpdateSync" +qa
-  } &>/dev/null &!
+  } &>$XDG_STATE_HOME/zsh/updates.log &!
 
   zgenom save
 fi
