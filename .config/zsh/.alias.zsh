@@ -39,7 +39,7 @@ boop () {
 murder() {
   local -U pids
   case $1 in
-    (<->)   pids=($1) ;;                                   # murder 123
+    (<->)   ps -p $1 &>/dev/null && pids=($1) ;;           # murder 123
     (:<->)  pids=(${(f)"$(lsof -ti $1)"}) ;;               # murder :3000
     ('')    print -u2 "usage: murder <pid | :port | name>"; return 1 ;;
     (*)     pids=(${(f)"$(pgrep -if -- $1)"}) ;;           # murder ruby
