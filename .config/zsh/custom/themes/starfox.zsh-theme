@@ -3,7 +3,7 @@
 # - https://stackoverflow.com/questions/16147173/command-prompt-directory-styling
 # - other tidbits here and there
 
-# PROMPT reads the _starfox_* variables each time it is drawn
+# PROMPT reads the _sfx_* variables each time it is drawn
 setopt prompt_subst
 
 # escape % so prompt expansion shows it literally
