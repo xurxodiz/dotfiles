@@ -33,6 +33,8 @@ git clone --bare https://github.com/xurxodiz/dotfiles.git "$DOTFILES"
 dotgit config --local status.showUntrackedFiles no
 # bare clones have no fetch refspec: without it origin/* is never updated
 dotgit config --local remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
+dotgit fetch --quiet origin
+dotgit branch --quiet --set-upstream-to="origin/$(dotgit symbolic-ref --short HEAD)"
 echo "Cloned."
 
 echo "Checking out dotfiles..."
