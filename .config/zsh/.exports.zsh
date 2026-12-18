@@ -54,8 +54,5 @@ mkdir -p $XDG_DATA_HOME/wget
 # docker xdg
 export DOCKER_CONFIG="$XDG_CONFIG_HOME"/docker
 
-# postgresql history xdg
-export PSQL_HISTORY="$XDG_DATA_HOME/psql_history"
-
 # hex xdg
 export MIX_XDG=1
