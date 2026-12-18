@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import argparse
-import re
 import shlex
 import subprocess
 import sys
@@ -11,7 +10,6 @@ def eprint(*args):
 
 
 def parse_args():
-    # TODO: How is Unicode handled with these arguments?
     parser = argparse.ArgumentParser(
         description="Run each line through a command. An easier `xargs`.",
     )
@@ -25,16 +23,10 @@ def parse_args():
     return result
 
 
-def delimiters_to_re(delimiters):
-    escaped = map(re.escape, delimiters)
-    re_str = "|".join(escaped)
-    return re.compile(re_str)
-
-
 def run(command, command_arg):
     command = subprocess.run(
         command.replace("{}", shlex.quote(command_arg)),
-        stdin=sys.stdin,
+        stdin=subprocess.DEVNULL,
         stdout=sys.stdout,
         stderr=sys.stderr,
         shell=True,
@@ -48,21 +40,10 @@ def run(command, command_arg):
 def main():
     args = parse_args()
 
-    # TODO: Read other delimiters in `parse_args`
-    delimiters = ["\n", "\r"]
-    delimiters_re = delimiters_to_re(delimiters)
-
-    # TODO: Don't read everything into memory
-    all_stdin = sys.stdin.read()
-    command_args = delimiters_re.split(all_stdin)
-
-    for command_arg in command_args:
-        if command_arg == "":
-            continue
-        run(
-            command=args.command,
-            command_arg=command_arg,
-        )
+    for line in sys.stdin:
+        line = line.rstrip("\r\n")
+        if line:
+            run(command=args.command, command_arg=line)
 
 
 if __name__ == "__main__":
