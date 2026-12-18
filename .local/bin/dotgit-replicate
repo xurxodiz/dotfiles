@@ -1,8 +1,9 @@
 #!/bin/sh
 set -eu
 
-DOTFILES="$HOME/.dotfiles"
-BACKUP="$HOME/.dotfiles-backup"
+# a fresh Mac has no .zshenv yet, so XDG_DATA_HOME may be yet unset here
+DOTFILES="${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles"
+BACKUP="${XDG_DATA_HOME:-$HOME/.local/share}/dotfiles-backup"
 
 dotgit() { git --git-dir="$DOTFILES" --work-tree="$HOME" "$@"; }
 

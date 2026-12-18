@@ -6,10 +6,10 @@ dotgit() {
       print -u2 "dotgit: refusing '$1', the work tree is \$HOME"
       return 1 ;;
   esac
-  git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME" "$@"
+  git --git-dir="$XDG_DATA_HOME/dotfiles" --work-tree="$HOME" "$@"
 }
 # complete like git, inside the dotfiles repo
-_dotgit() { local -x GIT_DIR="$HOME/.dotfiles" GIT_WORK_TREE="$HOME"; local service=git; _git "$@" }
+_dotgit() { local -x GIT_DIR="$XDG_DATA_HOME/dotfiles" GIT_WORK_TREE="$HOME"; local service=git; _git "$@" }
 compdef _dotgit dotgit
 # dotgit add: offer only changed tracked files, never scan all of $HOME
 zstyle -e ':completion:*:*:git-add:argument-rest:*' tag-order \
