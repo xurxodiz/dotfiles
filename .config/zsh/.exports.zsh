@@ -47,6 +47,10 @@ export DOCKER_CONFIG="$XDG_CONFIG_HOME"/docker
 mkdir -p $XDG_STATE_HOME/erlang
 export ERL_AFLAGS="-kernel shell_history enabled -kernel shell_history_path '\"$XDG_STATE_HOME/erlang/history\"'"
 
+# homebrew
+# plain `brew bundle` (install, check, cleanup, dump) uses the tracked Brewfile
+export HOMEBREW_BUNDLE_FILE=$XDG_CONFIG_HOME/homebrew/Brewfile
+
 # hex
 export MIX_XDG=1
 

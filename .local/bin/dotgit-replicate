@@ -58,7 +58,7 @@ fi
 echo "Checked out."
 
 echo "Installing Homebrew packages..."
-brew bundle install --file "$HOME/.config/brew/Brewfile"
+brew bundle install --file "$HOME/.config/homebrew/Brewfile"
 echo "Installed."
 
 # install mise if brew didn't already (depends on architecture)
