@@ -9,9 +9,15 @@ export ZSH_DISABLE_COMPFIX=true
 # omz already runs it
 ZGEN_AUTOLOAD_COMPINIT=0
 # rebuild init.zsh when this file changes
-ZGEN_RESET_ON_CHANGE=($ZDOTDIR/.plugins.zsh)
+ZGEN_RESET_ON_CHANGE=($ZDOTDIR/plugins.zsh)
 
 ZSH_THEME=starfox
+
+# activate a project's .venv on cd (oh-my-zsh python plugin),
+# so editors started there use its tools, e.g. the project's ruff
+# (not exported as only the zsh plugin will read it)
+PYTHON_AUTO_VRUN=true
+PYTHON_AUTO_VRUN_RECURSIVE=true
 
 # Install zgenom on first run
 zgenom_dir=${XDG_DATA_HOME:-$HOME/.local/share}/zgenom

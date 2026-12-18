@@ -8,12 +8,6 @@ dotgit() {
   esac
   git --git-dir="$XDG_DATA_HOME/dotfiles" --work-tree="$HOME" "$@"
 }
-# complete like git, inside the dotfiles repo
-_dotgit() { local -x GIT_DIR="$XDG_DATA_HOME/dotfiles" GIT_WORK_TREE="$HOME"; local service=git; _git "$@" }
-compdef _dotgit dotgit
-# dotgit add: offer only changed tracked files, never scan all of $HOME
-zstyle -e ':completion:*:*:git-add:argument-rest:*' tag-order \
-  '[[ $GIT_WORK_TREE == $HOME ]] && reply=(modified-files -)'
 
 alias more='less'
 

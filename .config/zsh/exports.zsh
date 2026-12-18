@@ -16,20 +16,13 @@ export PAGER='less -RF'
 export VIRTUAL_ENV_DISABLE_PROMPT=1
 
 # FZF
-mkdir -p $XDG_STATE_HOME/fzf
 export FZF_DEFAULT_OPTS="-m -1 -0 --history=$XDG_STATE_HOME/fzf/history --reverse --min-height 15 --bind '?:toggle-preview' --color=dark"
 export FZF_COMPLETION_OPTS="--preview=\"file -b {}\" --preview-window=down:1"
 export FZF_CTRL_R_OPTS="--preview 'echo {}' --preview-window down:3:wrap:hidden"
 export FZF_ALT_C_OPTS="--preview 'ls -A {}' --preview-window right:25%:hidden"
-export FZF_DEFAULT_COMMAND="rg --files --hidden --follow --glob '!.git'"
+export FZF_DEFAULT_COMMAND="rg --files --follow"
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers {}'"
-
-# activate a project's .venv on cd (oh-my-zsh python plugin),
-# so editors started there use its tools, e.g. the project's ruff
-# (not exported as only the zsh plugin will read it)
-PYTHON_AUTO_VRUN=true
-PYTHON_AUTO_VRUN_RECURSIVE=true
 
 # ------
 # The XDG block
@@ -75,16 +68,9 @@ export RIPGREP_CONFIG_PATH=$XDG_CONFIG_HOME/ripgrep/config
 
 # wget only reads its config from here if told to
 export WGETRC=$XDG_CONFIG_HOME/wget/wgetrc
-# there, we use this folder for hsts, so we need to make sure it exists
 
 # wine
 export WINEPREFIX=$XDG_DATA_HOME/wine
-
-# zsh
-# HISTFILE is used by interactive shells only.
-# Plus, sub shells & external commands don't need this var.
-# Hence, we put it in .zshrc and don't export it.
-HISTFILE=$XDG_STATE_HOME/zsh/history
 
 # jumping around with z
 export ZSHZ_DATA="$XDG_STATE_HOME/z"
