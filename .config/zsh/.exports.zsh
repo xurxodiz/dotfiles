@@ -27,8 +27,9 @@ export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers {}'"
 
 # activate a project's .venv on cd (oh-my-zsh python plugin),
 # so editors started there use its tools, e.g. the project's ruff
-export PYTHON_AUTO_VRUN=true
-export PYTHON_AUTO_VRUN_RECURSIVE=true
+# (not exported as only the zsh plugin will read it)
+PYTHON_AUTO_VRUN=true
+PYTHON_AUTO_VRUN_RECURSIVE=true
 
 # ------
 # The XDG block
