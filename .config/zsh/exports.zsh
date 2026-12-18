@@ -29,11 +29,11 @@ export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers {}'"
 # ------
 
 # folders these tools need but won't create themselves:
-# fzf, erl and python history, wget hsts, zsh history
+# fzf, erl, less, node and python history, wget hsts, zsh history and z
 () {
     local d
     for d; do [[ -d $d ]] || mkdir -p $d; done
-} $XDG_STATE_HOME/{fzf,erlang,python,zsh} $XDG_DATA_HOME/wget
+} $XDG_STATE_HOME/{fzf,erlang,less,python,zsh} $XDG_DATA_HOME/wget
 
 # claude
 export CLAUDE_CONFIG_DIR=$XDG_CONFIG_HOME/claude
@@ -54,6 +54,9 @@ export HOMEBREW_BUNDLE_FILE=$XDG_CONFIG_HOME/homebrew/Brewfile
 # hex
 export MIX_XDG=1
 
+# less
+export LESSHISTFILE=$XDG_STATE_HOME/less/history
+
 # kubernetes
 export KUBECONFIG=$XDG_CONFIG_HOME/kube/config
 export KUBECACHEDIR=$XDG_CACHE_HOME/kube
@@ -73,4 +76,5 @@ export WGETRC=$XDG_CONFIG_HOME/wget/wgetrc
 export WINEPREFIX=$XDG_DATA_HOME/wine
 
 # jumping around with z
-export ZSHZ_DATA="$XDG_STATE_HOME/z"
+# (its lockfile goes next to it, so keep it in a folder)
+export ZSHZ_DATA="$XDG_STATE_HOME/zsh/z"
