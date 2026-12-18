@@ -64,6 +64,9 @@ export PYTHON_HISTORY=$XDG_STATE_HOME/python/history
 # pythonrc handles older ones (macOS)
 export PYTHONSTARTUP=$XDG_CONFIG_HOME/python/pythonrc
 
+# rg
+export RIPGREP_CONFIG_PATH=$XDG_CONFIG_HOME/ripgrep/config
+
 # wget only reads its config from here if told to
 export WGETRC=$XDG_CONFIG_HOME/wget/wgetrc
 # there, we use this folder for hsts, so we need to make sure it exists
