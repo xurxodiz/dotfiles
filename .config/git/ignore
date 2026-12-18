@@ -1,6 +1,22 @@
+# General
 .#*
 *.swp
 .DS_Store
 .idea
-.zsh_sessions
 .direnv/
+.vscode/
+
+# Erlang / Elixir
+_build/
+.elixir_ls/
+.expert/
+erl_crash.dump
+rebar3.crashdump
+
+# Python
+__pycache__/
+.venv/
+.ruff_cache/
+
+# local files
+*?.local
