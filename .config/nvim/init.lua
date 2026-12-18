@@ -120,3 +120,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 -- Format the current file with its language server: \=
 vim.keymap.set("n", "<leader>=", vim.lsp.buf.format, { desc = "Format file" })
+
+-- macOS crontab -e needs the file written in place, not replaced
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "crontab",
+  callback = function() vim.opt_local.backupcopy = "yes" end,
+})

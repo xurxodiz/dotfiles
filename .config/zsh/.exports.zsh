@@ -34,8 +34,18 @@ export PYTHON_AUTO_VRUN_RECURSIVE=true
 # The XDG block
 # ------
 
+# claude
+export CLAUDE_CONFIG_DIR=$XDG_CONFIG_HOME/claude
+
+# copilot
+export COPILOT_HOME=$XDG_CONFIG_HOME/copilot
+
 # docker
 export DOCKER_CONFIG="$XDG_CONFIG_HOME"/docker
+
+# erl / iex: keep shell history across sessions, in XDG state
+mkdir -p $XDG_STATE_HOME/erlang
+export ERL_AFLAGS="-kernel shell_history enabled -kernel shell_history_path '\"$XDG_STATE_HOME/erlang/history\"'"
 
 # hex
 export MIX_XDG=1

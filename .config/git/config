@@ -41,6 +41,7 @@
 
 [core]
 	pager = delta
+	editor = nvim
 
 [delta]
 	hunk-header-style = omit
